@@ -136,6 +136,9 @@ for (const [file,{html,ids}] of docs) {
   const mobileContact = html.match(/<div class="mobile-contact"[^>]*>([\s\S]*?)<\/div>/)?.[1] || '';
   const mobileHrefs = all(mobileContact,/<a\b[^>]*>/g).map(m=>attrs(m[0]).href);
   expect(JSON.stringify(mobileHrefs) === JSON.stringify([tel,kakao]) && mobileContact.includes('카카오톡 문의하기'),file,'모바일 연락은 전화·카카오톡 두 가지 필요');
+  expect(!/data-copy-message|첫 문의 문장|문장 복사/.test(html),file,'상담 예문 복사 기능이 다시 노출됨');
+  expect(!html.includes('법무사님'),file,'사례의 담당자 호칭을 확인하세요');
+  expect(mobileContact.includes('aria-label="전화 상담 010-6429-4797"') && mobileContact.includes('aria-label="카카오톡 문의하기 (새 창)"'),file,'고정 상담 버튼 설명 누락');
   const infoLinks = contactLinks.filter(a=>a.href === '/consult.html');
   expect(infoLinks.length === 1 && infoLinks[0].label === '상담안내',file,'상담 안내 메뉴 외 상담 유도는 전화·카카오톡 직접 연결 필요');
   for (const m of all(html,/<(?:a|img|source|script|link|iframe)\b[^>]*>/gi)) {

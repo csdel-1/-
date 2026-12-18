@@ -8,7 +8,7 @@ import {kakao, external} from '../src/parts.mjs';
 import {detailThemes, renderHeroLinks} from '../src/detail-themes.mjs';
 const root=resolve(import.meta.dirname,'..');
 // Bump when refine.css or the heading font subset changes so browsers fetch the new files.
-const assetVersion='20261218';
+const assetVersion='20261218-2';
 // Baseline inherited from the 2026-10-21 release. Record later substantive edits on each page's `updated` field.
 const siteUpdated='2026-10-21';
 const plain=s=>String(s).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
