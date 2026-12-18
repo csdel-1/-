@@ -98,3 +98,7 @@ Materials/textures: Fine grain ivory paper, matte honed travertine stone, lightl
 Constraints: Entirely blank paper without any writing, signatures, document stamps, insignia, seals or diagrams. No people, no hands, no faces, no legal emblems, no scales of justice, no gavel, no badges, no office signage, no logos, no text, no watermark. Output only the image.
 ```
 
+## 2026-12-18
+
+홈과 업무분야의 천칭을 든 청동상(justice-editorial), 상담 안내의 만년필과 노트(consult-editorial)는 이번 리뉴얼을 위해 생성한 상징 이미지입니다. 사무소 직원, 건물, 의뢰인, 실제 서류를 묘사하지 않습니다. 1536×1024 및 800×534 WebP로 각각 내보내 화면 너비에 따라 선택합니다.
+
