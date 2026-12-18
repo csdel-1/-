@@ -12,7 +12,7 @@ const directions = 'https://map.naver.com/p/directions/-/3zyUmy,2zX8SV,' + encod
 
 const corePages = [
   {
-    file: 'services.html', updated: '2026-11-05',
+    file: 'services.html', updated: '2026-12-18',
     title: '대전 개인회생·개인파산 업무 안내 | 법무사 안상재 사무소',
     description: '개인회생, 개인파산·면책, 채무조정의 차이를 살펴보세요. 대전 둔산동 법무사 안상재 사무소에서 현재 소득·재산·채무 상황에 맞는 절차를 확인합니다.',
     label: '업무 안내', eyebrow: 'OUR PRACTICE',
@@ -68,7 +68,7 @@ const corePages = [
       section(related([['/bankruptcy-discharge.html', '파산과 면책의 차이'], ['/personal-rehabilitation.html', '개인회생 신청 요건'], ['/debt-adjustment.html', '채무조정 제도 비교']]))
   },
   {
-    file: 'cases.html', updated: '2026-11-05',
+    file: 'cases.html', updated: '2026-12-18',
     title: '개인회생·개인파산 성공사례 | 대전 법무사 안상재 사무소',
     description: '개인회생·개인파산 사례를 직장인·자영업자·투자 손실·프리랜서 등 유형별 이야기로 살펴보세요. 채무액과 월 변제금, 결과를 함께 소개합니다. 사건별 결과는 다를 수 있습니다.',
     label: '성공사례', eyebrow: 'A NEW CHAPTER',
@@ -77,7 +77,7 @@ const corePages = [
     body: renderCases()
   },
   {
-    file: 'consult.html', updated: '2026-11-05',
+    file: 'consult.html', updated: '2026-12-18',
     title: '개인회생·개인파산 상담 문의·방문 예약 | 법무사 안상재 사무소',
     description: '대전 개인회생·개인파산 상담 전화 010-6429-4797. 법무사 안상재 사무소 전화·카카오톡 문의, 상담 전 준비와 개인정보 안내. 방문 전 예약해 주세요.',
     label: '상담 안내', eyebrow: 'LET’S TALK',
@@ -99,7 +99,7 @@ const corePages = [
     label: '오시는 길', eyebrow: 'VISIT OUR OFFICE',
     heading: '대전 둔산동에서<br>뵙겠습니다.',
     intro: '법무사 안상재 사무소는 봉화빌딩 402호에 있습니다. 방문 전 일정을 확인하시고, 실제 지도에서 출발지에 맞는 경로를 찾아 주세요.',
-    body: section(`<div class="office-map-layout location-page"><div class="office-map-copy">${head('OFFICE INFORMATION', '법무사 안상재 사무소')}<p class="location-address">대전 서구 둔산중로78번길 40<br><strong>봉화빌딩 402호</strong></p><a class="location-phone" href="${tel}">010-6429-4797</a><p class="office-hours">평일 09:00–18:00<br>방문 전 전화로 상담 일정을 확인해 주세요.</p><div class="map-actions"><a class="button primary" href="${directions}" ${external}>네이버 길찾기 <span aria-hidden="true">↗</span></a><a class="text-link" href="${naver}" ${external}>네이버 지도에서 보기 ↗</a></div><button type="button" class="address-copy" data-copy-address>사무소 주소 복사</button><p id="copy-status" role="status" class="note"></p></div>${officeMap('naver-map')}</div><p id="map-status" role="status" class="note">건물 위치는 위 지도에서, 출발지에 맞는 실제 경로는 네이버 길찾기에서 확인하세요.</p>`) +
+    body: section(`<div class="office-map-layout location-page"><div class="office-map-copy">${head('OFFICE INFORMATION', '법무사 안상재 사무소')}<p class="location-address">대전 서구 둔산중로78번길 40<br><strong>봉화빌딩 402호</strong></p><a class="location-phone" href="${tel}">010-6429-4797</a><p class="office-hours">평일 09:00–18:00<br>방문 전 전화로 상담 일정을 확인해 주세요.</p><div class="map-actions"><a class="button primary" href="${directions}" ${external}>네이버 길찾기 <span aria-hidden="true">↗</span></a><a class="text-link" href="${naver}" ${external}>네이버 지도에서 보기 ↗</a></div><button type="button" class="address-copy" data-copy-address>사무소 주소 복사</button><p id="copy-status" role="status" class="note"></p></div>${officeMap('naver-map')}</div><p id="map-status" role="status" class="note"></p>`) +
       section(head('BEFORE YOU VISIT', '방문 전에 확인하면 좋습니다.') + `<div class="grid-3">${card('01', '상담 일정 확인', '방문을 원하시는 날짜와 시간을 전화로 알려 주세요. 외부 업무 일정에 따라 사전 예약이 필요합니다.')}${card('02', '준비물 확인', '첫 상담에 필요한 자료를 먼저 안내받으세요. 받은 법원 서류가 있다면 원본이나 확인 가능한 자료를 준비해 주세요.')}${card('03', '현장 이용 문의', '주차, 건물 출입, 이동 편의 등 도움이 필요한 사항은 방문 전에 전화로 문의해 주세요.')}</div>`)
   },
   {
@@ -122,11 +122,11 @@ const corePages = [
   },
   {
     file: 'rehabilitation-documents.html',
-    published: '2026-10-16', updated: '2026-10-22',
+    published: '2026-10-16', updated: '2026-12-18',
     title: '개인회생 준비서류·소득자료 안내 | 대전 법무사 안상재',
     description: '대전 개인회생 상담을 준비하는 분을 위한 신분·가족관계, 소득, 재산, 채무 관련 서류 안내. 직장인·자영업자·프리랜서의 소득자료와 안전한 전달 방법을 확인하세요.',
     label: '개인회생 준비서류', eyebrow: 'DOCUMENT CHECKLIST',
-    heading: '개인회생 준비서류,<br>필요한 자료부터 정확하게.',
+    heading: '개인회생 준비서류,<br>무엇부터 준비할까요?',
     intro: '처음부터 모든 자료를 발급하지 않아도 됩니다. 현재 상황을 확인한 뒤 필요한 종류와 기간, 발급 방법을 안내받으세요.',
     body: section(head('START WITH FOUR GROUPS', '어떤 자료를 살펴보나요?', '아래는 일반적인 준비 범위입니다. 실제 제출 서류와 조회 기간은 사건 및 법원의 요구에 따라 달라질 수 있습니다.') + `<div class="grid-2">${card('01', '신분·주소·가족관계', '주민등록과 가족관계, 실제 거주 및 부양 상황을 확인할 자료를 살펴봅니다. 필요한 증명서의 종류와 표시 범위는 먼저 확인해 주세요.')}${card('02', '수입과 지출', '급여명세, 소득 관련 증명, 계좌 입금 내역 등 실제 수입을 설명할 자료와 주거비·의료비 등 지출 근거를 확인합니다.')}${card('03', '재산', '임대차계약, 예금, 보험, 차량, 부동산 등 재산의 종류와 가치를 확인할 자료를 정리합니다. 담보와 처분 내역도 함께 봅니다.')}${card('04', '채무와 법원 서류', '채권자별 채무 내역, 보증 여부, 최근 거래와 사용처, 독촉장·지급명령·압류 등 현재 절차를 보여주는 자료를 확인합니다.')}</div>`) +
       section(`<div class="grid-2"><div class="reading">${head('SALARY INCOME', '직장에 다니고 있다면')}<p>근로 형태와 급여 지급 방식, 근무 기간을 설명할 수 있도록 정리해 주세요. 상여·수당처럼 매달 달라지는 항목이 있다면 실제 수령 내역을 함께 확인합니다. 현금으로 받는 급여 등 증빙이 익숙하지 않은 경우에는 준비 가능한 자료부터 상담에서 확인하세요.</p></div><div class="reading">${head('BUSINESS & FREELANCE', '사업·프리랜서 수입이 있다면')}<p>매출과 실제 소득은 다를 수 있습니다. 매출 자료, 사업 경비, 세금 신고와 입출금 내역 등 수입 구조를 설명할 근거를 정리해 주세요. 성수기·비수기나 최근 소득 변화가 있다면 변동 이유도 적어 두는 것이 좋습니다.</p></div></div>`) +
@@ -175,7 +175,7 @@ const corePages = [
     label: '채무조정 비교', eyebrow: 'CHOOSE WITH CLARITY',
     heading: '채무조정 제도 비교,<br>내 상황에 맞는 선택.',
     intro: '소득이 이어지는지, 갚을 수 있는 금액은 얼마인지, 어떤 채무가 있는지부터 살펴봅니다. 선택하기 전에 각 절차의 차이를 이해해 보세요.',
-    body: section(head('SIDE BY SIDE', '세 가지 경로를 함께 살펴보세요.') + `<div class="table-wrap"><table><caption>개인회생, 개인파산·면책, 신용회복위원회 채무조정의 일반적 비교</caption><thead><tr><th scope="col">구분</th><th scope="col">개인회생</th><th scope="col">개인파산·면책</th><th scope="col">신용회복위원회 채무조정</th></tr></thead><tbody><tr><th scope="row">주요 검토 방향</th><td>계속적인 소득으로 계획에 따른 변제가 가능한지</td><td>현재 재산·소득과 생활 여건으로 채무를 갚기 어려운지</td><td>대상 채무의 상환 조건을 조정할 수 있는지</td></tr><tr><th scope="row">진행 기관</th><td>법원</td><td>법원</td><td>신용회복위원회</td></tr><tr><th scope="row">먼저 확인할 사항</th><td>소득, 생계비, 재산, 채무 한도와 성격</td><td>지급불능, 재산, 면책 관련 사정</td><td>연체 상태, 협약 대상 채무, 상환 여력과 제도별 요건</td></tr><tr><th scope="row">유의점</th><td>인가 후에도 변제 이행과 면책 확인 필요</td><td>파산선고와 면책은 별도 판단</td><td>모든 채무가 같은 조건으로 포함되는 것은 아님</td></tr></tbody></table></div><p class="note">핵심 차이를 이해하기 위한 일반 비교입니다. 제도별 구체적인 대상·지원 내용은 최신 공식 안내와 개별 자료로 확인하세요.</p>`) +
+    body: section(head('SIDE BY SIDE', '세 가지 경로를 함께 살펴보세요.') + `<div class="table-wrap"><table><caption>개인회생, 개인파산·면책, 신용회복위원회 채무조정의 일반적 비교</caption><thead><tr><th scope="col">구분</th><th scope="col">개인회생</th><th scope="col">개인파산·면책</th><th scope="col">신용회복위원회 채무조정</th></tr></thead><tbody><tr><th scope="row">주요 검토 방향</th><td data-label="개인회생">계속적인 소득으로 계획에 따른 변제가 가능한지</td><td data-label="개인파산·면책">현재 재산·소득과 생활 여건으로 채무를 갚기 어려운지</td><td data-label="신용회복위원회 채무조정">대상 채무의 상환 조건을 조정할 수 있는지</td></tr><tr><th scope="row">진행 기관</th><td data-label="개인회생">법원</td><td data-label="개인파산·면책">법원</td><td data-label="신용회복위원회 채무조정">신용회복위원회</td></tr><tr><th scope="row">먼저 확인할 사항</th><td data-label="개인회생">소득, 생계비, 재산, 채무 한도와 성격</td><td data-label="개인파산·면책">지급불능, 재산, 면책 관련 사정</td><td data-label="신용회복위원회 채무조정">연체 상태, 협약 대상 채무, 상환 여력과 제도별 요건</td></tr><tr><th scope="row">유의점</th><td data-label="개인회생">인가 후에도 변제 이행과 면책 확인 필요</td><td data-label="개인파산·면책">파산선고와 면책은 별도 판단</td><td data-label="신용회복위원회 채무조정">모든 채무가 같은 조건으로 포함되는 것은 아님</td></tr></tbody></table></div><p class="note">핵심 차이를 이해하기 위한 일반 비교입니다. 제도별 구체적인 대상·지원 내용은 최신 공식 안내와 개별 자료로 확인하세요.</p>`) +
       section(head('A USEFUL ORDER', '선택 전에 정리할 순서') + `<div class="grid-3">${card('01', '채무를 종류별로', '금융회사 대출, 카드대금, 개인 간 채무, 보증, 세금 등 채무의 성격을 구분합니다. 연체 기간과 담보 여부도 적어 두세요.')}${card('02', '매달 남는 금액', '실제로 받는 소득과 반드시 필요한 지출을 정리합니다. 일시적인 수입과 앞으로 계속되는 수입을 나누어 살펴보세요.')}${card('03', '진행 중인 문제', '압류·경매·지급명령 등이 있다면 현재 단계와 기한을 확인합니다. 급한 일과 장기적인 채무 해결을 함께 검토해야 합니다.')}</div>`) +
       section(`<div class="reading">${head('OFFICIAL INFORMATION', '공공 상담 제도도 확인할 수 있습니다.')}<p>신용회복위원회는 연체 상황과 상환 여건 등에 따라 여러 채무조정 제도를 안내합니다. 구체적인 지원 요건과 대상 채무, 상담 신청은 공식 홈페이지에서 확인할 수 있습니다.</p><p>민간 사무소의 유료 업무를 의뢰하기 전에 공공기관의 상담·지원 대상 여부를 함께 알아보셔도 됩니다. 지원 가능 범위와 신청 조건은 해당 기관에서 확인하세요.</p><div class="feature-row"><a class="button" href="https://www.ccrs.or.kr/" ${external}>신용회복위원회 공식 안내 <span aria-hidden="true">↗</span></a><a class="button" href="https://www.klac.or.kr/" ${external}>대한법률구조공단 <span aria-hidden="true">↗</span></a></div><p class="note">외부 기관의 공식 서비스로 이동합니다. 본 사무소가 해당 기관의 심사·승인이나 지원 결과를 보장하지 않습니다.</p></div>`) +
       section(`<div class="grid-2">${card('COURT PROCESS 01', '계속적인 소득이 있다면', '생활을 유지하면서 변제계획을 이행하는 개인회생을 알아보세요.', '/personal-rehabilitation.html', '개인회생 안내')}${card('COURT PROCESS 02', '상환이 어렵다면', '소득·재산과 생활 여건을 바탕으로 개인파산·면책을 알아보세요.', '/personal-bankruptcy.html', '개인파산·면책 안내')}</div>`) +

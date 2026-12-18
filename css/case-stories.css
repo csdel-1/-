@@ -5,11 +5,11 @@
 .case-narrative-story p{font-size:16px;line-height:1.85;margin:0;color:var(--text-2);word-break:keep-all;overflow-wrap:break-word}
 .case-narrative-story p+p{margin-top:14px}
 .case-narrative-card .case-author{margin-top:18px;color:#213e5d;font-size:13px;font-weight:600}
-.case-narrative-card .case-author span{color:#66788b;font-size:12px;font-weight:400}
+.case-narrative-card .case-author span{color:#54677b;font-size:14px;font-weight:400}
 .case-narrative-facts{margin:23px 0 0;padding:18px 20px;background:#f5f6f8;border-radius:4px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:18px}
 .case-narrative-facts>div{min-width:0}
 .case-narrative-facts>div+div{padding-left:18px;border-left:1px solid #dce2e9}
-.case-narrative-facts dt{font-size:12px;color:var(--muted);margin-bottom:5px}
+.case-narrative-facts dt{font-size:14px;color:var(--muted);margin-bottom:5px}
 .case-narrative-facts dd{margin:0;font-size:15px;font-weight:650;line-height:1.7;overflow-wrap:anywhere;color:var(--ink)}
 .case-narrative-facts>div:last-child dd{color:#8b6128}
 .guide-cases .case-narrative-grid{margin-top:24px}

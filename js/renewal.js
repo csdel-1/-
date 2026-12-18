@@ -31,19 +31,64 @@ document.querySelectorAll('[data-copy-address]').forEach(button=>button.addEvent
   catch{if(status)status.textContent='주소: 대전광역시 서구 둔산중로78번길 40 봉화빌딩 402호';}
 }));
 
+document.querySelectorAll('[data-copy-message]').forEach(button=>{
+  button.hidden=false;
+  button.addEventListener('click',async()=>{
+    const sample=button.closest('.sample');
+    const status=sample.querySelector('[role=status]');
+    try{
+      await navigator.clipboard.writeText(sample.querySelector('p').textContent);
+      status.textContent='복사했습니다. 카카오톡 대화창에 붙여넣어 주세요.';
+    }catch{
+      status.textContent='위 문장을 직접 선택해 복사해 주세요.';
+    }
+  });
+});
+
 document.querySelectorAll('[data-case-browser]').forEach(browser=>{
-  const filters=browser.querySelector('.case-filters');
+  const finder=browser.querySelector('.case-finder');
+  if(!finder)return;
   const buttons=[...browser.querySelectorAll('[data-case-filter]')];
+  const topics=[...browser.querySelectorAll('[data-case-topic]')];
+  const topicGroup=browser.querySelector('.case-topics');
   const cards=[...browser.querySelectorAll('[data-case-type]')];
-  const count=browser.querySelector('.case-count');
-  filters.hidden=false;
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-    const type=button.dataset.caseFilter;
+  const status=browser.querySelector('.case-count');
+  const originalNote=browser.querySelector('[data-case-original-note]');
+  const topicNote=browser.querySelector('[data-case-topic-note]');
+  function showCases(type,topic=null){
+    const key=topic?.dataset.caseTopic;
+    browser.querySelectorAll('.case-return').forEach(link=>link.remove());
     cards.forEach(card=>{
-      card.hidden=type!=='all'&&card.dataset.caseType!==type;
+      // Only the documented 2026 series has a topic classification.
+      card.hidden=key ? !card.id.startsWith(`c26-${key}-`) : type!=='all'&&card.dataset.caseType!==type;
     });
-    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    const name={all:'전체',rehab:'개인회생',bankruptcy:'개인파산·면책'}[type];
-    count.textContent=`${name} 사례`;
+    const visible=cards.filter(card=>!card.hidden);
+    visible.forEach((card,index)=>{
+      if((index+1)%6!==0 && index!==visible.length-1)return;
+      const link=document.createElement('a');
+      link.className='case-return';
+      link.href='#case-list-title';
+      link.textContent='사례 유형 다시 고르기 ↑';
+      card.after(link);
+    });
+    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.caseFilter===type)));
+    topics.forEach(item=>item.setAttribute('aria-pressed',String(item===topic)));
+    topicGroup.hidden=topicNote.hidden=type==='bankruptcy';
+    originalNote.hidden=Boolean(key);
+    const name=buttons.find(item=>item.dataset.caseFilter===type).textContent;
+    status.textContent=key ? `2026년 개인회생 중 ${topic.textContent} 사례` : `${name} 사례`;
+  }
+  finder.hidden=false;
+  showCases('all');
+  buttons.forEach(button=>button.addEventListener('click',()=>showCases(button.dataset.caseFilter)));
+  topics.forEach(button=>button.addEventListener('click',()=>{
+    showCases('rehab',button.getAttribute('aria-pressed')==='true' ? null : button);
   }));
+  // An incoming topic or individual story link must remain usable after filtering.
+  addEventListener('hashchange',()=>{
+    const target=document.getElementById(location.hash.slice(1));
+    if(!target || !browser.contains(target) || !target.closest('[data-case-type][hidden]'))return;
+    showCases('all');
+    target.scrollIntoView({block:'start'});
+  });
 });
