@@ -31,20 +31,6 @@ document.querySelectorAll('[data-copy-address]').forEach(button=>button.addEvent
   catch{if(status)status.textContent='주소: 대전광역시 서구 둔산중로78번길 40 봉화빌딩 402호';}
 }));
 
-document.querySelectorAll('[data-copy-message]').forEach(button=>{
-  button.hidden=false;
-  button.addEventListener('click',async()=>{
-    const sample=button.closest('.sample');
-    const status=sample.querySelector('[role=status]');
-    try{
-      await navigator.clipboard.writeText(sample.querySelector('p').textContent);
-      status.textContent='복사했습니다. 카카오톡 대화창에 붙여넣어 주세요.';
-    }catch{
-      status.textContent='위 문장을 직접 선택해 복사해 주세요.';
-    }
-  });
-});
-
 document.querySelectorAll('[data-case-browser]').forEach(browser=>{
   const finder=browser.querySelector('.case-finder');
   if(!finder)return;
