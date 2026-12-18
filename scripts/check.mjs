@@ -35,6 +35,9 @@ for (const file of generated) {
     const html = await readFile(resolve(root,file),'utf8');
     const ids = all(html,/\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/g).map(m => decode(m[1] ?? m[2]));
     expect(ids.length === new Set(ids).size,file,'id 중복');
+    const icons=all(html,/<link\b[^>]*>/gi).map(m=>attrs(m[0])).filter(a=>a.rel==='icon');
+    expect(icons.length===2 && icons.some(a=>a.href==='/favicon.ico' && a.sizes==='16x16 32x32 48x48 64x64') &&
+      icons.some(a=>a.href==='/assets/office-emblem.png' && a.sizes==='64x64'),file,'법무사 마크 탭 아이콘 누락');
     docs.set(file,{html,ids:new Set(ids)});
   } catch (e) {errors.push(`${file}: 출력 읽기 실패 (${e.message})`);}
 }
