@@ -1,0 +1,56 @@
+name: Search audit
+on:
+  push:
+    branches: [csdel-1-patch-1]
+  pull_request:
+    branches: [csdel-1-patch-1]
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Last submitted deployment commit (full SHA)'
+        required: true
+        type: string
+      submit:
+        description: 'Submit reviewed changes to IndexNow after verifying production'
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: search-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build && npm run check && npm run test:search
+      - name: Confirm generated output is committed
+        run: git diff --exit-code -- '*.html' sitemap.xml rss.xml robots.txt
+      - name: Select changed URLs (no network submission)
+        env:
+          INPUT_BASE: ${{ inputs.since }}
+          PUSH_BASE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="${INPUT_BASE:-${PR_BASE:-$PUSH_BASE}}"
+          if ! [[ "$base" =~ ^[a-f0-9]{40}$ ]] || [[ "$base" == 0000000000000000000000000000000000000000 ]]; then
+            echo 'A valid prior deployment SHA is required.' >&2
+            exit 1
+          fi
+          echo "SEARCH_BASE=$base" >> "$GITHUB_ENV"
+          node scripts/indexnow.mjs --since "$base" --output changed-urls.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: changed-search-urls
+          path: changed-urls.json
+          retention-days: 30
+      - name: Submit explicitly reviewed deployment
+        if: github.event_name == 'workflow_dispatch' && inputs.submit && github.ref == 'refs/heads/csdel-1-patch-1'
+        run: node scripts/indexnow.mjs --since "$SEARCH_BASE" --submit

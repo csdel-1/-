@@ -12,11 +12,11 @@ const directions = 'https://map.naver.com/p/directions/-/3zyUmy,2zX8SV,' + encod
 
 const corePages = [
   {
-    file: 'services.html', updated: '2026-12-18',
+    file: 'services.html', updated: '2026-12-22',
     title: '대전 개인회생·개인파산 업무 안내 | 법무사 안상재 사무소',
     description: '개인회생, 개인파산·면책, 채무조정의 차이를 살펴보세요. 대전 둔산동 법무사 안상재 사무소에서 현재 소득·재산·채무 상황에 맞는 절차를 확인합니다.',
     label: '업무 안내', eyebrow: 'OUR PRACTICE',
-    heading: '지금의 상황에 맞는<br>출발점을 찾습니다.',
+    heading: '개인회생·개인파산,<br>업무와 절차를 안내합니다.',
     intro: '제도를 먼저 정하기보다, 생활과 채무를 먼저 살핍니다. 소득이 있는지, 어떤 재산과 채무가 있는지에 따라 필요한 절차가 달라집니다.',
     body: section(head('FIND YOUR WAY', '회생과 파산, 무엇부터 알아봐야 할까요?', '이름이 비슷해도 목적과 진행 방식은 다릅니다. 현재의 상환 능력과 앞으로의 생활을 함께 살펴보는 것이 시작입니다.') + `<div class="grid-3">${card('01', '개인회생', '계속적인 수입을 바탕으로 생활에 필요한 비용과 채무를 함께 고려해 변제계획을 세우는 법원 절차입니다.', '/personal-rehabilitation.html', '개인회생 안내')}${card('02', '개인파산·면책', '채무를 갚기 어려운 상태와 재산·생활 여건을 확인하고, 파산 및 면책을 각각 심사받는 절차입니다.', '/personal-bankruptcy.html', '개인파산·면책 안내')}${card('03', '채무조정 제도 비교', '금융회사 채무의 상환 조건 조정 등 다른 선택지도 살펴봅니다. 연체 상태와 채무 종류에 따라 검토 범위가 달라집니다.', '/debt-adjustment.html', '제도 비교하기')}</div>`) +
       section(head('BY SITUATION', '상황별 개인회생 안내', '직장인, 자영업자, 프리랜서, 투자 손실 채무처럼 자주 묻는 상황을 따로 정리했습니다.') + guideCards()) +
@@ -68,20 +68,20 @@ const corePages = [
       section(related([['/bankruptcy-discharge.html', '파산과 면책의 차이'], ['/personal-rehabilitation.html', '개인회생 신청 요건'], ['/debt-adjustment.html', '채무조정 제도 비교']]))
   },
   {
-    file: 'cases.html', updated: '2026-12-18',
+    file: 'cases.html', updated: '2026-12-22',
     title: '개인회생·개인파산 성공사례 | 대전 법무사 안상재 사무소',
     description: '개인회생·개인파산 사례를 직장인·자영업자·투자 손실·프리랜서 등 유형별 이야기로 살펴보세요. 채무액과 월 변제금, 결과를 함께 소개합니다. 사건별 결과는 다를 수 있습니다.',
     label: '성공사례', eyebrow: 'A NEW CHAPTER',
-    heading: '각자의 사정에 맞춰,<br>다시 시작한 이야기.',
+    heading: '개인회생·개인파산 사례,<br>다시 시작한 이야기.',
     intro: '같은 채무액이라도 소득과 재산, 생활 여건에 따라 결과가 달라집니다. 직업과 채무가 생긴 상황, 진행 결과를 사례별 이야기로 살펴보세요.',
     body: renderCases()
   },
   {
-    file: 'consult.html', updated: '2026-12-18',
-    title: '개인회생·개인파산 상담 문의·방문 예약 | 법무사 안상재 사무소',
+    file: 'consult.html', updated: '2026-12-22',
+    title: '대전 개인회생·개인파산 상담·방문 예약 | 법무사 안상재 사무소',
     description: '대전 개인회생·개인파산 상담 전화 010-6429-4797. 법무사 안상재 사무소 전화·카카오톡 문의, 상담 전 준비와 개인정보 안내. 방문 전 예약해 주세요.',
     label: '상담 안내', eyebrow: 'LET’S TALK',
-    heading: '어디서부터 말할지<br>몰라도 괜찮습니다.',
+    heading: '개인회생·개인파산 상담,<br>궁금한 점부터 말씀하세요.',
     intro: '지금 가장 걱정되는 일부터 알려 주세요. 필요한 내용을 하나씩 정리하며 상담 방법과 방문 일정을 안내합니다.',
     body: section(`<div id="contact" class="grid-2"><article class="card"><h2>전화로 이야기하기</h2><p class="lead"><a href="${tel}">010-6429-4797</a></p><p>현재 상황과 문의하실 내용을 말씀해 주세요. 방문을 원하시면 통화에서 일정을 먼저 확인해 주세요.</p><a class="button primary" href="${tel}">전화 연결 <span aria-hidden="true">↗</span></a></article><article class="card"><h2>카카오톡으로 문의하기</h2><p>먼저 간단한 문의와 통화 가능한 시간을 남기실 수 있습니다. 계좌·금융 비밀번호와 인증번호는 상담 단계와 관계없이 보내지 마세요. 주민등록번호나 신분증 사진은 필요한 범위와 안전한 전달 방법을 확인한 뒤 준비해 주세요.</p><a class="button" href="${kakao}" ${external}>카카오톡 문의하기 <span aria-hidden="true">↗</span></a><p class="note">외부 카카오톡 오픈채팅으로 이동합니다. 해당 서비스의 개인정보 처리방침과 이용 환경이 적용됩니다.</p></article></div>`) +
       section(head('BEFORE OUR FIRST CONVERSATION', '처음에는 이 정도만 정리해 주세요.', '첫 상담을 위해 모든 서류를 한꺼번에 발급할 필요는 없습니다. 정확히 모르는 항목은 확인이 필요하다고 말씀해 주시면 됩니다.') + `<div class="grid-3">${card('01', '대략적인 현재 상황', '채무 총액과 채권자 수, 월수입과 생활비, 보유한 재산을 아는 범위에서 정리해 주세요.')}${card('02', '가장 급한 문제', '독촉·압류·경매가 진행 중이거나 법원 서류를 받았다면 문서명과 기한을 먼저 알려 주세요.')}${card('03', '편한 상담 방식', '전화 가능한 시간과 방문 희망 일정을 알려 주세요. 연락 방식에 주의가 필요한 사정도 말씀해 주세요.')}</div>`) +
@@ -93,11 +93,11 @@ const corePages = [
       ]))
   },
   {
-    file: 'location.html',
-    title: '오시는 길·네이버 지도 | 대전 법무사 안상재 사무소',
+    file: 'location.html', updated: '2026-12-22',
+    title: '대전 둔산동 법무사 사무소 위치·오시는 길 | 법무사 안상재',
     description: '법무사 안상재 사무소 주소: 대전 서구 둔산중로78번길 40 봉화빌딩 402호. 실제 네이버 지도에서 위치·길찾기를 확인하고 방문 전 010-6429-4797로 예약하세요.',
     label: '오시는 길', eyebrow: 'VISIT OUR OFFICE',
-    heading: '대전 둔산동에서<br>뵙겠습니다.',
+    heading: '법무사 안상재 사무소,<br>대전 둔산동 오시는 길.',
     intro: '법무사 안상재 사무소는 봉화빌딩 402호에 있습니다. 방문 전 일정을 확인하시고, 실제 지도에서 출발지에 맞는 경로를 찾아 주세요.',
     body: section(`<div class="office-map-layout location-page"><div class="office-map-copy">${head('OFFICE INFORMATION', '법무사 안상재 사무소')}<p class="location-address">대전 서구 둔산중로78번길 40<br><strong>봉화빌딩 402호</strong></p><a class="location-phone" href="${tel}">010-6429-4797</a><p class="office-hours">평일 09:00–18:00<br>방문 전 전화로 상담 일정을 확인해 주세요.</p><div class="map-actions"><a class="button primary" href="${directions}" ${external}>네이버 길찾기 <span aria-hidden="true">↗</span></a><a class="text-link" href="${naver}" ${external}>네이버 지도에서 보기 ↗</a></div><button type="button" class="address-copy" data-copy-address>사무소 주소 복사</button><p id="copy-status" role="status" class="note"></p></div>${officeMap('naver-map')}</div><p id="map-status" role="status" class="note"></p>`) +
       section(head('BEFORE YOU VISIT', '방문 전에 확인하면 좋습니다.') + `<div class="grid-3">${card('01', '상담 일정 확인', '방문을 원하시는 날짜와 시간을 전화로 알려 주세요. 외부 업무 일정에 따라 사전 예약이 필요합니다.')}${card('02', '준비물 확인', '첫 상담에 필요한 자료를 먼저 안내받으세요. 받은 법원 서류가 있다면 원본이나 확인 가능한 자료를 준비해 주세요.')}${card('03', '현장 이용 문의', '주차, 건물 출입, 이동 편의 등 도움이 필요한 사항은 방문 전에 전화로 문의해 주세요.')}</div>`)
@@ -122,8 +122,8 @@ const corePages = [
   },
   {
     file: 'rehabilitation-documents.html',
-    published: '2026-10-16', updated: '2026-12-18',
-    title: '개인회생 준비서류·소득자료 안내 | 대전 법무사 안상재',
+    published: '2026-10-16', updated: '2026-12-22',
+    title: '대전 개인회생 준비서류·발급처 안내 | 법무사 안상재 사무소',
     description: '대전 개인회생 상담을 준비하는 분을 위한 신분·가족관계, 소득, 재산, 채무 관련 서류 안내. 직장인·자영업자·프리랜서의 소득자료와 안전한 전달 방법을 확인하세요.',
     label: '개인회생 준비서류', eyebrow: 'DOCUMENT CHECKLIST',
     heading: '개인회생 준비서류,<br>무엇부터 준비할까요?',
@@ -137,8 +137,8 @@ const corePages = [
   },
   {
     file: 'rehabilitation-process.html',
-    published: '2026-10-16', updated: '2026-10-22',
-    title: '개인회생 절차·기간 안내 | 대전 법무사 안상재',
+    published: '2026-10-16', updated: '2026-12-22',
+    title: '대전 개인회생 절차·기간·보정 안내 | 법무사 안상재 사무소',
     description: '개인회생 신청절차, 보정·개시결정·변제계획 인가와 면책까지 진행 단계를 확인하세요. 인가까지의 소요 기간과 변제기간의 차이, 법원 안내와 제출 기한을 정리했습니다.',
     label: '개인회생 절차', eyebrow: 'STEP BY STEP',
     heading: '개인회생 절차,<br>한 단계씩 차분하게.',
@@ -155,8 +155,8 @@ const corePages = [
   },
   {
     file: 'bankruptcy-discharge.html',
-    published: '2026-10-16', updated: '2026-10-22',
-    title: '개인파산과 면책의 차이·주의사항 | 대전 법무사 안상재',
+    published: '2026-10-16', updated: '2026-12-22',
+    title: '개인파산 면책·비면책채무 안내 | 대전 법무사 안상재 사무소',
     description: '개인파산 선고와 면책 결정의 차이, 면책 관련 검토 사유와 비면책채무, 조사·자료 제출 시 주의사항을 안내합니다. 대전 개인파산 상담 전 확인하세요.',
     label: '파산·면책의 이해', eyebrow: 'UNDERSTANDING DISCHARGE',
     heading: '파산을 넘어 면책까지,<br>차이를 알아야 합니다.',
@@ -169,8 +169,8 @@ const corePages = [
   },
   {
     file: 'debt-adjustment.html',
-    published: '2026-10-16', updated: '2026-10-22',
-    title: '개인회생·개인파산·채무조정 비교 | 대전 법무사 안상재',
+    published: '2026-10-16', updated: '2026-12-22',
+    title: '개인회생·개인파산·신용회복 채무조정 비교 | 법무사 안상재',
     description: '개인회생·개인파산과 신용회복위원회 채무조정의 차이를 비교하세요. 연체된 대출·카드 채무의 상환 조정, 신용회복 상담 전 소득·재산·채무별 확인 사항을 안내합니다.',
     label: '채무조정 비교', eyebrow: 'CHOOSE WITH CLARITY',
     heading: '채무조정 제도 비교,<br>내 상황에 맞는 선택.',

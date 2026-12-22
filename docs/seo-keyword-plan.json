@@ -1,0 +1,81 @@
+{
+  "checked": "2026-12-22",
+  "note": "본문과 검색 의도 기준의 운영 키워드입니다. 검색량·순위 측정값이 아닙니다.",
+  "pages": {
+    "index.html": [
+      "대전 개인회생",
+      "대전 개인파산",
+      "법무사 안상재"
+    ],
+    "services.html": [
+      "개인회생 법무사 업무",
+      "개인파산 법무사 업무"
+    ],
+    "personal-rehabilitation.html": [
+      "대전 개인회생 신청자격",
+      "개인회생 조건"
+    ],
+    "personal-bankruptcy.html": [
+      "대전 개인파산 신청자격",
+      "개인파산 면책"
+    ],
+    "cases.html": [
+      "개인회생 성공사례",
+      "개인파산 사례",
+      "월 변제금 사례"
+    ],
+    "consult.html": [
+      "대전 개인회생 상담",
+      "개인파산 상담 예약"
+    ],
+    "location.html": [
+      "둔산동 법무사",
+      "법무사 안상재 위치"
+    ],
+    "rehabilitation-cost.html": [
+      "대전 개인회생 비용",
+      "법무사 보수",
+      "월 변제금"
+    ],
+    "rehabilitation-documents.html": [
+      "개인회생 준비서류",
+      "개인회생 서류 발급처"
+    ],
+    "rehabilitation-process.html": [
+      "개인회생 절차",
+      "개인회생 기간",
+      "개인회생 보정"
+    ],
+    "bankruptcy-discharge.html": [
+      "파산과 면책 차이",
+      "비면책채무"
+    ],
+    "debt-adjustment.html": [
+      "개인회생 신용회복 차이",
+      "채무조정 비교"
+    ],
+    "rehabilitation-employee.html": [
+      "직장인 개인회생",
+      "개인회생 회사 통지",
+      "급여 압류"
+    ],
+    "rehabilitation-business.html": [
+      "자영업자 개인회생",
+      "폐업 후 개인회생",
+      "영업소득"
+    ],
+    "rehabilitation-freelancer.html": [
+      "프리랜서 개인회생",
+      "일용직 개인회생",
+      "소득 증명"
+    ],
+    "investment-loss-rehabilitation.html": [
+      "주식 개인회생",
+      "코인 개인회생",
+      "투자 손실 청산가치"
+    ],
+    "privacy.html": [
+      "법무사 안상재 개인정보 안내"
+    ]
+  }
+}

@@ -5,6 +5,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
-    "preview": "node scripts/serve.mjs"
+    "preview": "node scripts/serve.mjs",
+    "test:search": "node --test scripts/search-pages.test.mjs",
+    "search:preview": "node scripts/indexnow.mjs"
   }
 }

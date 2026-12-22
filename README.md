@@ -50,5 +50,9 @@ node scripts/serve.mjs
 
 - 사이트맵(`sitemap.xml`)과 RSS(`rss.xml`)는 빌드할 때 함께 만들어집니다. 주요 내용을 실제로 수정한 페이지의 `updated`만 수정일로 바꾸고, 기존 `published`는 보존하세요. 전역 `siteUpdated`는 기존 배포의 기본 날짜이므로 재빌드할 때마다 바꾸지 않습니다. Article·WebPage·사이트맵 날짜의 일치는 `npm run check`로 검사합니다. 콘텐츠 제공·수정일 표시는 사용자 요청에 따라 화면에 출력하지 않습니다.
 - 네이버 서치어드바이저에는 사이트맵과 함께 RSS(`https://criceto.co.kr/rss.xml`)도 제출합니다.
-- 배포 후 `node scripts/indexnow.mjs`를 실행하면 바뀐 주소를 IndexNow로 네이버·빙에 알립니다. 루트의 키 파일(`a5c71fa9a1b77007aa2893584c051d30.txt`)은 지우지 마세요.
+- `node scripts/indexnow.mjs --since <배포 전 커밋>`으로 실제 제목·설명·본문·내부 링크·구조화 데이터가 달라진 URL만 미리 확인합니다. 날짜·스타일만 바뀌면 제외하고, 새 페이지·삭제·noindex 전환도 구분합니다. 기준 커밋은 마지막으로 제출한 배포 커밋을 사용하세요. 단순히 날짜가 달라졌다고 전체 주소를 재전송하지 않습니다.
+- 실제 배포 후 검토한 명령에 `--submit`을 붙이면 운영 페이지와 키를 검증한 뒤 IndexNow 참여 검색엔진에 한 번 알립니다. HTTP 200은 요청 수신, 202는 키 검증 대기이며 색인 완료가 아닙니다. 실패하면 오류 종료하고 자동 재전송하지 않습니다. 전체 주소를 의도적으로 확인할 때만 `--all`을 사용합니다. 루트의 키 파일(`a5c71fa9a1b77007aa2893584c051d30.txt`)은 보존합니다.
+- GitHub Actions의 `Search audit`은 운영 브랜치 변경 때 빌드·정적 검사·제출 로직 테스트를 실행하고 변경 URL 목록을 산출합니다. 기본적으로 외부 전송은 하지 않습니다. `Run workflow`에서 비교 기준과 `submit`을 명시하면 배포본 검증 후 제출합니다.
+- Google에는 IndexNow로 제출되지 않습니다. 소유자 계정의 Search Console에서 `https://criceto.co.kr/sitemap.xml` 제출 결과를 별도로 확인합니다. 지원 종료된 사이트맵 ping이나 일반 법률 페이지에 맞지 않는 Google Indexing API를 사용하지 않습니다.
+- 17개 페이지의 검색 의도와 핵심 검색어는 `docs/seo-keyword-plan.json`, 이번 점검 범위와 한계는 `docs/SEO-AUDIT-20261222.md`에 기록했습니다. `meta keywords`나 숨긴 키워드 나열을 추가하지 않습니다.
 - 화면에 보이지 않는 키워드 목록이나 지역 이름만 바꾼 페이지는 검색엔진 지침상 스팸으로 처리될 수 있어 만들지 않습니다.
