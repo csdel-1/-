@@ -430,6 +430,58 @@
 .table-wrap tbody th { background: #f3f5f7; }
 .table-wrap tbody td { background: #fff; }
 
+/* 가구별 금액은 작은 화면에서도 두 연도를 나란히 비교한다. */
+.living-cost-wrap {
+  margin-block: 1.6rem;
+  overflow-x: auto;
+}
+
+.living-cost-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.living-cost-wrap caption {
+  margin-bottom: .75rem;
+  color: var(--ink);
+  font-weight: 650;
+  text-align: left;
+  white-space: normal;
+}
+
+.living-cost-wrap caption span {
+  display: inline-block;
+  margin-left: .5em;
+  font-size: .875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.living-cost-wrap :is(th, td) {
+  padding: .7rem clamp(4px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
+  text-align: inherit;
+}
+
+.living-cost-wrap th:first-child { text-align: center; }
+.living-cost-wrap thead { color: white; background: var(--navy); }
+.living-cost-wrap tbody { background: white; }
+.living-cost-wrap tbody th { color: var(--ink); background: #f3f5f7; }
+.living-cost-wrap td:nth-child(3) {
+  color: var(--ink);
+  background: #f8f3e9;
+  font-weight: 700;
+}
+
+@media (max-width: 540px) {
+  .living-cost-wrap table { font-size: clamp(.875rem, 4vw, 1rem); }
+  .living-cost-wrap :is(th, td) { padding: .65rem clamp(2px, 4vw - 10px, 8px); }
+  .living-cost-wrap caption span { display: block; margin-left: 0; }
+}
+
 /* 홈과 하위 페이지 공통 질문 목록 */
 .faq-list {
   --faq-indent: clamp(40px, 3.8vw, 56px);

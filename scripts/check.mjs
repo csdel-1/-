@@ -215,6 +215,18 @@ for (const g of caseGroups) {
   expect(all(guide,/<article\b[^>]*data-case-year="2026"/g).length === 10,g.guide.slice(1),`${g.title} 연결 사례 이야기 누락 확인`);
   expect(caseHtml.includes(`id="cases-2026-${g.key}"`) && guide.includes(`/cases.html#cases-2026-${g.key}`),g.guide.slice(1),'사례 묶음 연결 확인');
 }
+// 공표된 연도별 중위소득에서 독립적으로 계산한 월 참고액. 2026년 반올림액에 인상률을 곱하면 6인 금액이 달라진다.
+const livingCosts = [
+  [1538543, 1641625], [2519575, 2688387], [3215422, 3430855], [3896843, 4157931],
+  [4534031, 4837811], [5133571, 5477521], [5709090, 6091599]
+];
+for (const file of ['personal-rehabilitation.html', 'rehabilitation-employee.html', 'rehabilitation-business.html', 'rehabilitation-freelancer.html']) {
+  const html = docs.get(file)?.html || '';
+  const table = html.match(/id="living-cost"[\s\S]*?<table\b[\s\S]*?<\/table>/)?.[0] || '';
+  const rows = all(table, /<tr\b[^>]*>([\s\S]*?)<\/tr>/g).map(row => all(row[1], /<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g).map(cell => plain(cell[1])));
+  const expectedRows = livingCosts.map(([before, after], i) => [`${i+1}인`, ...[before, after, after-before].map(n => n.toLocaleString('ko-KR')+'원')]);
+  expect(JSON.stringify(rows) === JSON.stringify([['가구','2026년','2027년','증가액'], ...expectedRows]),file,'생계비 연도·가구별 참고액·증가액 확인');
+}
 for(const [file,{html}] of docs)expect(!/토요일|주말/.test(html),file,'사용자가 제외한 주말 안내 재등장');
 expect(location?.ids.has('naver-map') && location?.ids.has('map-status') && /https:\/\/map\.naver\.com\/p\/search\//.test(location?.html || ''),'location.html','실제 네이버 주소 검색·지도 상태 영역 없음');
 for (const file of ['index.html','location.html']) {
